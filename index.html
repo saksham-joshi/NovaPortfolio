@@ -63,7 +63,101 @@
 
     <meta name="theme-color" content="#ffffff" />
     <link rel="sitemap" type="application/xml" href="https://sakshamjoshi.com/sitemap.xml" />
-    <link rel="canonical" href="https://sakshamjoshi.com/" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://sakshamjoshi.com/#website",
+            "url": "https://sakshamjoshi.com/",
+            "name": "Saksham Joshi Portfolio",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://sakshamjoshi.com/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://sakshamjoshi.com/#profilepage",
+            "url": "https://sakshamjoshi.com/",
+            "name": "Saksham Joshi - Creator of the SRON programming language",
+            "isPartOf": { "@id": "https://sakshamjoshi.com/#website" },
+            "mainEntity": { "@id": "https://sakshamjoshi.com/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://sakshamjoshi.com/#person",
+            "name": "Saksham Joshi",
+            "url": "https://sakshamjoshi.com/",
+            "image": "https://sakshamjoshi.com/opengraph.png",
+            "description": "Creator of the SRON programming language. Expert in C++, systems programming, interpreters, compilers, and DBMS internals.",
+            "jobTitle": "Software Engineer",
+            "knowsAbout": [
+              "C++",
+              "Systems programming",
+              "Compilers",
+              "Interpreters",
+              "DBMS internals",
+              "Programming language design"
+            ],
+            "alumniOf": [
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Graphic Era Hill University, Bhimtal",
+                "url": "https://gehu.ac.in/"
+              },
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Graphic Era University, Dehradun",
+                "url": "https://geu.ac.in/"
+              }
+            ],
+            "sameAs": [
+              "https://github.com/saksham-joshi",
+              "https://www.linkedin.com/in/sakshamjoshi27/",
+              "https://huggingface.co/saksham-joshi",
+              "https://youtube.com/@Saksham-Joshi",
+              "https://twitter.com/sakshamjoshi27",
+              "https://www.instagram.com/sakshamjoshi27/",
+              "https://leetcode.com/saksham-joshi/",
+              "https://codeforces.com/profile/saksham-joshi",
+              "https://www.hackerrank.com/profile/social_sakshamj1"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://sakshamjoshi.com/#sron",
+            "name": "SRON",
+            "description": "Cross-platform programming language with a compiler and interpreter written from scratch in C++, with automatic garbage collection.",
+            "codeRepository": "https://github.com/saksham-joshi/SRON",
+            "programmingLanguage": "C++",
+            "url": "https://sron.gitbook.io/docs",
+            "author": { "@id": "https://sakshamjoshi.com/#person" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Senti-Vox",
+            "codeRepository": "https://github.com/saksham-joshi/SentiVox",
+            "url": "https://sentivox.sakshamjoshi.com",
+            "author": { "@id": "https://sakshamjoshi.com/#person" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "FreeQR",
+            "codeRepository": "https://github.com/saksham-joshi/FreeQR",
+            "url": "https://freeqr.sakshamjoshi.com",
+            "author": { "@id": "https://sakshamjoshi.com/#person" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "SJ Azure Theme",
+            "codeRepository": "https://github.com/saksham-joshi/SJ-Theme-VsCode",
+            "url": "https://marketplace.visualstudio.com/items?itemName=SAKSHAMJOSHI.sj-azure-theme",
+            "author": { "@id": "https://sakshamjoshi.com/#person" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
