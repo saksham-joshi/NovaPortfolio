@@ -175,7 +175,7 @@ export const DATA_PROJECTS = [
       },
       {
         text: 'View',
-        url: 'https://sakshamjoshi.com',
+        url: 'https://www.sakshamjoshi.com',
         icon: ImageEye
       }
     ]
