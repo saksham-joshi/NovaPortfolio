@@ -74,7 +74,7 @@ export default function ExperienceAccordion({ sections, theme }: ExperienceAccor
                 isOpen ? 'max-h-[3500px] opacity-100' : 'pointer-events-none max-h-0 opacity-0'
               }`}
             >
-              <div className="flex flex-col gap-6 p-4 sm:p-6">
+              <div className="flex flex-col gap-6 p-3 sm:p-6">
                 {section.experiences.map((experience, idx) => (
                   <ExperienceCard
                     key={idx}
