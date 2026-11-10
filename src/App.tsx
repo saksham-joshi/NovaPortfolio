@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
+import { applyPageHead } from './lib/pageHead'
 import { RouterProvider, useRouter } from './lib/router'
 import { CURRENT_THEME } from './lib/theme'
 import Home from './pages/Home'
@@ -29,6 +30,10 @@ function MainContent() {
   const { path } = useRouter()
   const Page = ROUTES[path]
 
+  useEffect(() => {
+    applyPageHead(path)
+  }, [path])
+
   if (Page) {
     return <Page theme={CURRENT_THEME} />
   }
@@ -36,10 +41,10 @@ function MainContent() {
   return <Error404 theme={CURRENT_THEME} />
 }
 
-export function App() {
+export function App({ initialPath }: { initialPath?: string }) {
   return (
     <div className="bg-theme-body text-theme-text min-h-screen overflow-hidden transition-colors duration-300">
-      <RouterProvider>
+      <RouterProvider initialPath={initialPath}>
         <Header theme={CURRENT_THEME} />
         <MainContent />
         <Footer theme={CURRENT_THEME} />

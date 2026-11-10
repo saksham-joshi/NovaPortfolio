@@ -4,33 +4,11 @@ import { DATA_HOMEPAGE } from '../lib/data'
 import { DATA_SKILLS } from '../lib/skills'
 import type { NovaThemeProps } from '../types/theme'
 import HeroSectionCards from '../components/HeroSectionCards'
-import { useState, useEffect } from 'react'
 
 // Import profile image
 import ProfileImg from '../assets/images/self/bw-rounded-corner.png'
 
 export default function Home({ theme }: NovaThemeProps) {
-  const [windowWidth, setWindowSize] = useState(
-    typeof window !== 'undefined' ? window.innerWidth : 0
-  )
-
-  useEffect(() => {
-    // Set initial size on mount
-    setWindowSize(window.innerWidth)
-
-    // Handle window resize
-    const handleResize = () => {
-      setWindowSize(window.innerWidth)
-    }
-
-    // Add event listener
-    window.addEventListener('resize', handleResize)
-
-    // Cleanup: remove event listener on unmount
-    return () => {
-      window.removeEventListener('resize', handleResize)
-    }
-  }, [])
   return (
     <div className="flex min-h-screen flex-col">
       {/* H1 Tag for SEO Optimization */}
@@ -54,7 +32,9 @@ export default function Home({ theme }: NovaThemeProps) {
               </h2>
             )}
 
-            {windowWidth >= 768 && HeroSectionCards(theme)}
+            <div className="hidden md:block">
+              <HeroSectionCards theme={theme} />
+            </div>
 
             <div className="flex w-full justify-center md:justify-start">
               <Button text="📃 View My Resume" href="/resume" className="mt-2" />
@@ -69,7 +49,9 @@ export default function Home({ theme }: NovaThemeProps) {
             />
           </div>
 
-          {windowWidth < 768 && HeroSectionCards(theme)}
+          <div className="md:hidden">
+            <HeroSectionCards theme={theme} />
+          </div>
         </section>
 
         {/* Skills Section ("What I Do?") */}

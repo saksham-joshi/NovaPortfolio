@@ -1,9 +1,26 @@
+import { lazy, Suspense } from 'react'
 import Button from '../components/Button'
-import ResumeViewer from '../components/ResumeViewer'
+import { useIsBrowser } from '../lib/hydration'
 import type { NovaThemeProps } from '../types/theme'
+
+// pdf.js needs browser APIs, so it must not load during the prerender
+const ResumeViewer = lazy(() => import('../components/ResumeViewer'))
 
 const RESUME_URL_1 = '/docs/Saksham_Joshi_Software_Engineer_2026_Resume.pdf'
 const RESUME_URL_2 = '/docs/Saksham_Joshi_Full_Stack_Engineer_2026_Resume.pdf'
+
+function DeferredResumeViewer({ fileUrl }: { fileUrl: string }) {
+  const isBrowser = useIsBrowser()
+  const loading = <p className="animate-pulse py-10 font-medium text-slate-500">Loading PDF...</p>
+
+  if (!isBrowser) return loading
+
+  return (
+    <Suspense fallback={loading}>
+      <ResumeViewer fileUrl={fileUrl} />
+    </Suspense>
+  )
+}
 
 export default function Resume(_: NovaThemeProps) {
   const theme = _.theme
@@ -15,7 +32,7 @@ export default function Resume(_: NovaThemeProps) {
         <section className="mt-4 mb-8 flex justify-center select-none">
           <Button text="📃 Download Resume [1/2]" href={RESUME_URL_1} newTab={true} />
         </section>
-        <ResumeViewer fileUrl={RESUME_URL_1} />
+        <DeferredResumeViewer fileUrl={RESUME_URL_1} />
       </main>
 
       {/* Quote-styled separator */}
@@ -52,7 +69,7 @@ export default function Resume(_: NovaThemeProps) {
         <section className="mt-4 mb-8 flex justify-center select-none">
           <Button text="📃 Download Resume [2/2]" href={RESUME_URL_2} newTab={true} />
         </section>
-        <ResumeViewer fileUrl={RESUME_URL_2} />
+        <DeferredResumeViewer fileUrl={RESUME_URL_2} />
       </main>
     </div>
   )

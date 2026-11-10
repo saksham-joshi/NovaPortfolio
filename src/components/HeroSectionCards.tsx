@@ -1,26 +1,28 @@
-import { DATA_HOMEPAGE } from '../lib/data'
-import type { NovaTheme } from '../types/theme'
+import { DATA_HOMEPAGE, getDateDiff } from '../lib/data'
+import { useToday } from '../lib/hydration'
+import type { NovaThemeProps } from '../types/theme'
 
 function formatYearsMonths(duration: { years: number; months: number }) {
   return `${duration.years} yr${duration.years === 1 ? '' : 's'} ${duration.months} mo${duration.months === 1 ? '' : 's'}`
 }
 
-const homepageStats = [
-  {
-    label: 'IQ',
-    value: DATA_HOMEPAGE.iq
-  },
-  {
-    label: 'Coding Exp',
-    value: formatYearsMonths(DATA_HOMEPAGE.codingExperience)
-  },
-  {
-    label: 'Age',
-    value: formatYearsMonths(DATA_HOMEPAGE.age)
-  }
-]
+export default function HeroSectionCards({ theme }: NovaThemeProps) {
+  const today = useToday()
+  const homepageStats = [
+    {
+      label: 'IQ',
+      value: DATA_HOMEPAGE.iq
+    },
+    {
+      label: 'Coding Exp',
+      value: formatYearsMonths(getDateDiff(today, DATA_HOMEPAGE.codingStartDate))
+    },
+    {
+      label: 'Age',
+      value: formatYearsMonths(getDateDiff(today, DATA_HOMEPAGE.birthDate))
+    }
+  ]
 
-export default function HeroSectionCards(theme: NovaTheme) {
   return (
     <div className="mb-6 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 md:mr-10 lg:grid-cols-3">
       {homepageStats.map((stat) => (

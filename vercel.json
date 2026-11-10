@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    {
+      "source": "/:route(home|experience|education|contact|projects|resume)",
+      "destination": "/:route/index.html"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

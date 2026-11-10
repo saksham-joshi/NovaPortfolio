@@ -1,4 +1,5 @@
 import React, { useState, useEffect, createContext, useContext } from 'react'
+import { getBrowserPath } from './hydration'
 
 type NavigationContextProps = {
   path: string
@@ -6,18 +7,24 @@ type NavigationContextProps = {
 }
 
 const NavigationContext = createContext<NavigationContextProps>({
-  path: typeof window !== 'undefined' ? window.location.pathname : '/',
+  path: getBrowserPath(),
   navigate: () => {}
 })
 
-export function RouterProvider({ children }: { children: React.ReactNode }) {
-  const [path, setPath] = useState(typeof window !== 'undefined' ? window.location.pathname : '/')
+export function RouterProvider({
+  children,
+  initialPath
+}: {
+  children: React.ReactNode
+  initialPath?: string
+}) {
+  const [path, setPath] = useState(initialPath ?? getBrowserPath())
 
   useEffect(() => {
     if (typeof window === 'undefined') return
 
     const handlePopState = () => {
-      setPath(window.location.pathname)
+      setPath(getBrowserPath())
     }
 
     window.addEventListener('popstate', handlePopState)

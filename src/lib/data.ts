@@ -10,7 +10,7 @@ export const DATA_SEO = {
   }
 }
 
-function getDateDiff(laterDate: Date, earlierDate: Date): { years: number; months: number } {
+export function getDateDiff(laterDate: Date, earlierDate: Date): { years: number; months: number } {
   let years = laterDate.getUTCFullYear() - earlierDate.getUTCFullYear()
   let months = laterDate.getUTCMonth() - earlierDate.getUTCMonth()
 
@@ -46,6 +46,6 @@ export const DATA_HOMEPAGE = {
     githubProjects: 'https://github.com/saksham-joshi?tab=repositories'
   },
   iq: '137+',
-  age: getDateDiff(new Date(), new Date(2003, 5, 27)), // month requires 0th index
-  codingExperience: getDateDiff(new Date(), new Date(2022, 2, 1)) // month requires 0th index
+  birthDate: new Date(Date.UTC(2003, 5, 27)), // month requires 0th index
+  codingStartDate: new Date(Date.UTC(2022, 2, 1)) // month requires 0th index
 }
