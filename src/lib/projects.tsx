@@ -60,7 +60,7 @@ export const DATA_PROJECTS = [
     title: 'SRON',
     icon: ImageSron,
     description:
-      'Designed and developed a high-performance, cross-platform programming language with 90+ built-in functions and 101 keywords, achieving execution speeds faster than Python, Java, C#, and JavaScript in multiple bench-marks. Engineered compiler and interpreter from scratch using C++ incorporating automatic garbage collection and dynamic memory management.',
+      'Developed a high-performance, cross-platform programming language from scratch which provides 90+ built-in functions, 101 keywords and 9 data types achieving extremely fast runtime speed. Engineered compiler and interpreter from scratch using C++ (GCC & Clang) providing features like automatic garbage collection, file manipulation, cross-platform binary bytecode, low memory usage and much more. Released 6 stable versions (latest: v2.3, Jan 2026) with cross-platform compatibility for Windows and Linux, ensuring 100% consistent behavior across operating systems. Developed a Vscode extension and wrote extensive technical documentation with 100+ sample programs and tutorials, making the language easy to use for developers of all skill levels.',
     techStack: [
       (size: number) => <SiC size={size} color="#5d82acff" />,
       (size: number) => <SiCplusplus size={size} color={SiCplusplusHex} />,
@@ -90,7 +90,7 @@ export const DATA_PROJECTS = [
     title: 'Senti-Vox',
     icon: ImageSentivox,
     description:
-      'A site + API to analyze the sentiment of multi-lingual text with extremely fast speed and accuracy. API is developed using elysia.js with bun runtime deployed in render. Site is developed using Supabase and Next.js with Bun runtime deployed in Vercel. Senti-vox supports English, Hindi, Marathi and Tamil.',
+      'Developed a full stack, high-performance, distributed and multi-service platform for multilingual text and sentiment analysis using Bun, Elysia.js, Next.js, Express.js, Node.js, Redis and PostgreSQL. Curated 1.4 Million+ sentiment labeled dataset of languages like English, Hindi, Marathi and Tamil. Achieved <10 ms latency even for analysis of large sized multi-lingual text with token rate limiting using Redis. API verifies the API Key and then analyzes the text and returns the JSON containing the sentiment, positive score, negative score, keywords, SVG word cloud, positive and negative word lists.',
     techStack: [
       (size: number) => <SiNextdotjs size={size} color={SiNextdotjsHex} />,
       (size: number) => <SiSupabase size={size} color={SiSupabaseHex} />,
