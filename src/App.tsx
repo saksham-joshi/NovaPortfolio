@@ -13,6 +13,7 @@ import './index.css'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import TopButton from './components/TopButton'
+import { Analytics } from '@vercel/analytics/react'
 
 type ThemedPage = (props: { theme: typeof CURRENT_THEME }) => ReactNode
 
@@ -44,6 +45,7 @@ function MainContent() {
 export function App({ initialPath }: { initialPath?: string }) {
   return (
     <div className="bg-theme-body text-theme-text min-h-screen overflow-hidden transition-colors duration-300">
+      <Analytics />
       <RouterProvider initialPath={initialPath}>
         <Header theme={CURRENT_THEME} />
         <MainContent />
